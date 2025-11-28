@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="user.css" />
+    <link rel="stylesheet" href="../fonts/tt-norms-pro/stylesheet.css">
+    <title>users</title>
+</head>
+<body>
+   
+    <div class="row">
+        <h1 class="text-center"> Cписок пользователей: </h1><br>
+        <div class="row">
+            <div class="col-sm-9"><br></div>
+            <div class="col-sm-3"><br>
+                <a href ="/user/add">
+                    <button class="btn" style = "background-color:#3e2a60; color: #f7fafc">
+                        Добавить пользователя
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-plus-fill" viewBox="0 0 16 16">
+                            <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                            <path fill-rule="evenodd" d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5z"/>
+                        </svg>
+                    </button>
+                </a>
+            </div>
+        </div>
+        <div class="container">
+            <input class="form-control" id="myInput" type="text" placeholder="Поиск">
+          
+
+
+            <section class="section-main">
+                <div class="columns-header lines">
+                    <div class="one-column column-ID">Имя</div>
+                    <div class="one-column column-ID">Email</div>
+                    <div class="one-column column-ID">Компания </div>
+                    <div class="one-column column-ID">Ключ активации </div>
+                    <div class="one-column column-ID">Chat ID </div>
+                    <div class="one-column column-ID">Роли</div>
+                    <div class="one-column column-ID">Действия</div>
+                </div>
+                <div class="main-table" id="myTable">
+                @foreach ($listUser as $user_id=>$user)
+                    <div class="one-line lines">
+                    <div class="column-info column-ID">{{$user["name"]}}</div>
+                        <div class="column-info column-ID">{{$user["email"]}}</div>
+                        <div class="column-info column-ID">{{$user["company_name"]}}</div>
+                        <div class="column-info column-ID">{{$user["activation_key"]}}</div>
+                        <div class="column-info column-ID">{{$user["chat_id"]}}</div>
+                        <div class="column-info column-ID">{{$user["roles"]}}</div>
+                        <div class="column-info column-ID">
+                            <div class="btn-group">
+                                <button type="button" class="btn" style = "background-color: #d2c1ef"><i class="bi bi-hdd-stack"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filter-square" viewBox="0 0 16 16">
+                                        <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+                                        <path d="M6 11.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="btn btn-secondary dropdown-toggle dropdown-toggle-split" style = "background-color: #d2c1ef" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="visually-hidden">Toggle Dropdown</span>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/user/edit/{{$user_id}}">Изменить</a></li>
+                                    <li><a class="dropdown-item" rel="nofollow" href="/user/delete/{{$user_id}}">Удалить</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+                </div>
+            </section>
+
+
+
+
+            
+        </div>
+    </div>
+    <a href="{{route('admin.index')}}" class = "btn btn-light">На главную</a>
+
+</body>
+</html>
